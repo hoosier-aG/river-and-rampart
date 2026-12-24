@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>River & Rampart</title>
-<meta name="claude:search" content="A pass-and-play tile-laying board game for 2 to 5 players on one phone or computer. Players draw random tiles to extend a river from its spring and build roads, walled towns, shrines, orchards and meadows, and place folk to score points. Green felt table, walnut bars, parchment panels and gold lettering, with light and dark modes.">
+<meta name="claude:search" content="A tile-laying board game for 2 to 5 players, passed around one device or played online by turns with friends. Players draw random tiles to extend a river from its spring and build roads, walled towns, shrines, orchards and meadows, and place folk to score points. Green felt table, walnut bars, parchment panels and gold lettering, with light and dark modes.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{var t=localStorage.getItem("gm_theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
@@ -39,8 +39,8 @@ h1{margin:0;text-align:center;font:700 clamp(30px,9vw,40px)/1.08 var(--serif);le
 .lab{font-size:14px;color:var(--mut);font-weight:600}
 .pl{display:flex;gap:9px;align-items:center;margin:7px 0}
 .pl canvas{width:36px;height:44px;flex:none}
-input[type=text]{font:inherit;width:100%;min-width:0;color:var(--fg);background:#fffaf0;border:1.5px solid var(--btnbd);border-radius:10px;padding:10px 12px;box-shadow:inset 0 2px 4px rgba(90,60,10,.2)}
-[data-theme=dark] input[type=text]{background:#1f160c;border-color:#8a6a30}
+input[type=text],input[type=password]{font:inherit;width:100%;min-width:0;color:var(--fg);background:#fffaf0;border:1.5px solid var(--btnbd);border-radius:10px;padding:10px 12px;box-shadow:inset 0 2px 4px rgba(90,60,10,.2)}
+[data-theme=dark] input[type=text],[data-theme=dark] input[type=password]{background:#1f160c;border-color:#8a6a30}
 /* game */
 #game{position:fixed;inset:0;display:flex;flex-direction:column}
 .wood{background:repeating-linear-gradient(92deg,rgba(0,0,0,.07) 0 2px,transparent 2px 8px),linear-gradient(180deg,var(--w1),var(--w2) 48%,var(--w3))}
@@ -61,11 +61,27 @@ input[type=text]{font:inherit;width:100%;min-width:0;color:var(--fg);background:
 #act{flex:1;min-width:0;max-width:430px}
 #msg{color:#f6e8bf;font-size:15px;line-height:1.3;min-height:40px;margin-bottom:8px;display:flex;align-items:center}
 #btns{display:flex;gap:8px}#btns button{flex:1 1 0;padding:9px 6px}#btns .gold{flex:1.6 1 0}
+/* home & multiplayer */
+#mback{position:absolute;left:12px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:2}
+.card{position:relative;display:block;width:100%;text-align:left;padding:18px 20px;margin:0 0 15px;border-radius:14px;color:var(--fg);background:linear-gradient(180deg,var(--p1),var(--p2));border:2px solid var(--line);box-shadow:0 6px 0 var(--wb),0 11px 18px rgba(0,0,0,.5),inset 0 0 0 4px var(--rim),inset 0 0 0 5px rgba(176,140,74,.45)}
+.card b{font:700 22px var(--serif);color:var(--head)}.card small{font-size:14px}
+.card i,#tabs i{font:700 14px/24px system-ui;min-width:24px;height:24px;border-radius:12px;padding:0 7px;text-align:center;color:#fff3d6;background:#b5332a}.card i{position:absolute;right:16px;top:16px}#tabs i{display:inline-block;margin-left:7px}
+#hub{position:fixed;inset:0;overflow:auto;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}#hub>.wrap{padding:14px 14px 0;max-width:520px}
+#htop{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 6px) 10px 8px}#htop button:not(.rd){padding:6px 11px;font-size:14px}#htop b{flex:1;text-align:center;font:700 17px var(--serif);color:#f8e3a0}
+#tabs{display:flex;border-bottom:2px solid var(--wb)}#tabs button{flex:1;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;box-shadow:none;color:#d8c393;font:700 16px var(--serif)}#tabs .sel{color:#f8e3a0;border-bottom-color:#e2ae3d}
+#hub h3{color:#f0dfae;margin:20px 4px 8px}.note{text-align:center;color:#e8d9a8;border:1.5px dashed rgba(232,200,120,.5);border-radius:12px;padding:18px 14px;margin:14px 0}.note:empty{display:none}.bad{color:#ffc9bf}
+.err{color:#a3262d;font-size:14px;min-height:20px;margin-top:7px}[data-theme=dark] .err,#hb2>.err{color:#ffb0a5}
+.panel .lab{display:block;margin:10px 0 4px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:10px}.open{flex:1;min-width:0;display:flex;gap:11px;align-items:center;text-align:left;padding:9px 11px;color:var(--fg);background:linear-gradient(180deg,var(--p1),var(--p2));border-color:var(--line);font-weight:400}
+.open img{width:46px;height:46px;border-radius:6px;flex:none}.open span{flex:1;min-width:0;font-size:14px}.open b{display:block;font:700 17px var(--serif);color:var(--head);overflow:hidden;text-overflow:ellipsis}.open small{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.open i{font-style:normal;font-size:13px;color:var(--mut)}
+.open em{font-style:normal;font-weight:700;color:#fff3d6;background:#b5332a;border-radius:6px;padding:1px 8px}.mine .open{border-color:#ffd66e;box-shadow:0 0 0 2px #ffd66e,0 4px 10px rgba(0,0,0,.4)}
+.fr{color:var(--fg);background:linear-gradient(180deg,var(--p1),var(--p2));border:1.5px solid var(--line);border-radius:12px;padding:7px 9px 9px 14px}.fr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.fr button{padding:7px 11px;font-size:14px}
+#ff{display:flex;gap:8px}.picks{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.opt{display:flex;align-items:center;justify-content:space-between;margin:9px 0}.opt button{min-width:76px;padding:7px}
 /* sheet & toast */
 #sheet{position:fixed;inset:0;z-index:20;background:rgba(4,14,10,.72);display:flex;align-items:flex-end;justify-content:center}
 #box{width:100%;max-width:520px;max-height:90%;overflow:auto;border-radius:20px 20px 0 0;border-bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}
 @media(min-width:640px){#sheet{align-items:center}#box{border-radius:16px;border-bottom:2px solid var(--line)}}
-#toast{position:absolute;left:50%;top:10px;transform:translate(-50%,-20px);opacity:0;pointer-events:none;transition:.25s;background:linear-gradient(180deg,#6b4423,#3d2410);color:#f8e3a0;border:1.5px solid #2b1707;border-radius:12px;padding:9px 14px;font-size:15px;box-shadow:0 6px 16px rgba(0,0,0,.55);width:max-content;max-width:92%;text-align:center}
+#toast{position:fixed;z-index:30;left:50%;top:calc(env(safe-area-inset-top,0px) + 134px);transform:translate(-50%,-20px);opacity:0;pointer-events:none;transition:.25s;background:linear-gradient(180deg,#6b4423,#3d2410);color:#f8e3a0;border:1.5px solid #2b1707;border-radius:12px;padding:9px 14px;font-size:15px;box-shadow:0 6px 16px rgba(0,0,0,.55);width:max-content;max-width:92%;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 table{width:100%;border-collapse:collapse;font-size:15px}th{font-size:13px;color:var(--mut);font-weight:600}td,th{padding:7px 3px;text-align:center;border-bottom:1px solid rgba(176,140,74,.4)}td:first-child,th:first-child{text-align:left}
 td i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;border:1px solid rgba(0,0,0,.4)}
@@ -75,10 +91,13 @@ td i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:
 </style></head><body>
 
 <div id="menu" class="felt">
+ <button id="mback" hidden>← Back</button>
  <button class="rd thm" aria-label="Switch light or dark mode"></button>
  <div class="wrap">
   <canvas id="hero" width="800" height="470" aria-hidden="true"></canvas>
   <h1>River &amp; Rampart</h1><div class="orn">◆</div>
+  <div id="home"><button class="card" id="hl"><b>Pass n’ Play</b><small></small></button><button class="card" id="hm"><b>Multiplayer</b><small></small><i id="hb" hidden></i></button><button class="wide" id="hr">How to play</button></div>
+  <div id="local" hidden>
   <button id="resume" class="gold wide" style="margin:0 0 14px" hidden></button>
   <div class="panel">
    <h2>New game</h2>
@@ -96,15 +115,18 @@ td i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:
    <button id="start" class="gold wide">Start game</button>
    <button id="mrules" class="wide">How to play</button>
   </div>
+  </div>
  </div>
 </div>
 
 <div id="game" class="felt" hidden>
- <div id="bar" class="wood"><button id="back">← Menu</button><b id="title"></b><button id="grules" class="rd" aria-label="How to play">?</button><button class="rd thm" aria-label="Switch light or dark mode"></button></div>
+ <div id="bar" class="wood"><button id="back">← Back</button><b id="title"></b><button id="more" class="rd" aria-label="Game options" hidden>⋯</button><button id="grules" class="rd" aria-label="How to play">?</button><button class="rd thm" aria-label="Switch light or dark mode"></button></div>
  <div id="scores"></div>
- <div id="bw"><canvas id="board" aria-label="Game board"></canvas><div id="zoom"><button class="rd" id="zi" aria-label="Zoom in">+</button><button class="rd" id="zo" aria-label="Zoom out">−</button><button class="rd" id="zf" aria-label="Show the whole board" style="font-size:13px">Fit</button></div><div id="toast" role="status"></div></div>
+ <div id="bw"><canvas id="board" aria-label="Game board"></canvas><div id="zoom"><button class="rd" id="zi" aria-label="Zoom in">+</button><button class="rd" id="zo" aria-label="Zoom out">−</button><button class="rd" id="zf" aria-label="Show the whole board" style="font-size:13px">Fit</button></div></div>
  <div id="tray" class="wood"><div id="tw"><canvas id="tile" width="276" height="276"></canvas><span id="left"></span></div><div id="act"><div id="msg" aria-live="polite"></div><div id="btns"></div></div></div>
 </div>
+<div id="hub" class="felt" hidden></div>
+<div id="toast" role="status"></div>
 <div id="sheet" hidden><div id="box" class="panel" role="dialog" aria-modal="true"></div></div>
 
 <script>
@@ -385,6 +407,7 @@ function folk(c,x,y,s,col,kind){c.save();c.translate(x,y);c.scale(s/30,s/30);
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const NAME={road:'road',town:'town',shrine:'shrine',meadow:'meadow',orchard:'orchard'},WHO={road:'Wayfarer',town:'Steward',shrine:'Keeper',meadow:'Shepherd',orchard:'Elder'};
+let MP=null; // the online game being played, or null for pass-and-play
 let G=null,pend=null,undo=null,pick=null,opts=[],moves=[],floats=[];
 const cv=$('#board'),cx=cv.getContext('2d');
 let W=0,H=0,cam={x:50,y:50,s:1},goal=null,manual=false,saved=null,raf=0;
@@ -425,14 +448,14 @@ const up=e=>{const was=ptr.delete(e.pointerId);if(was&&!ptr.size&&!gest.far&&e.t
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(...loc(e),Math.exp(-e.deltaY*.0015))},{passive:false});
 $('#zi').onclick=()=>zoomAt(W/2,H/2,1.35);$('#zo').onclick=()=>zoomAt(W/2,H/2,.74);$('#zf').onclick=()=>{manual=false;fitView()};
-function tap(x,y){if(!G)return;
+function tap(x,y){if(!G||!myTurn())return;
  if(G.phase=='tile'){const a=Math.floor(x/100),b=Math.floor(y/100);if(pend&&pend.x==a&&pend.y==b)return spin();
   const m=moves.find(m=>m.x==a&&m.y==b);if(!m)return;pend={x:a,y:b,rots:m.rots,r:m.rots.includes(face)?face:m.rots[0]};face=pend.r;paint()}
  else if(G.phase=='folk'){const t=G.tiles[G.tiles.length-1];let best=null,bd=Math.max(13,24/cam.s);for(const o of opts){const p=spotAt(t,o.seg),d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=o}}
   if(best){const same=pick&&pick.seg==best.seg; // tap again: folk, then Elder, then nobody
    pick=!same?{seg:best.seg,elder:!best.folk}:!pick.elder&&best.elder?{seg:best.seg,elder:true}:null;paint()}}}
 let face=0;
-function spin(){if(!G||G.phase!='tile')return;if(pend){const i=pend.rots.indexOf(pend.r);if(pend.rots.length<2)toast('Only fits this way here');pend.r=face=pend.rots[(i+1)%pend.rots.length]}else face=(face+1)%4;paint()}
+function spin(){if(!G||G.phase!='tile'||!myTurn())return;if(pend){const i=pend.rots.indexOf(pend.r);if(pend.rots.length<2)toast('Only fits this way here');pend.r=face=pend.rots[(i+1)%pend.rots.length]}else face=(face+1)%4;paint()}
 $('#tile').onclick=spin;
 addEventListener('keydown',e=>{if($('#game').hidden||!$('#sheet').hidden||e.target.tagName=='INPUT')return;if(e.key=='r'||e.key=='R')spin()});
 
@@ -440,30 +463,32 @@ addEventListener('keydown',e=>{if($('#game').hidden||!$('#sheet').hidden||e.targ
 function loadSave(){const s=LS.get('rr_save');if(!s||!s.players)return null;if(s.v==1){s.v=2;s.players.forEach(p=>p.elder=0)}
  // saves from the mixed-pile version: put the river tiles back on top, lake last
  const w=id=>id=='lake'?1:TILES[id].v?0:2;s.deck.sort((a,b)=>w(a)-w(b));return s}
-function save(){LS.set('rr_save',G)}
-function beginTurn(){pend=pick=undo=null;opts=[];moves=G.phase=='tile'?Engine.moves(G):[];
+function save(){if(!MP)LS.set('rr_save',G)}
+function beginTurn(){pend=pick=undo=null;opts=[];moves=G.phase=='tile'&&myTurn()?Engine.moves(G):[];
  if(moves.length==1)pend={x:moves[0].x,y:moves[0].y,rots:moves[0].rots,r:moves[0].rots.includes(face)?face:moves[0].rots[0]}; // river: only one place to go
  if(pend)face=pend.r;save();if(!manual)fitView();paint()}
 function doPlace(){if(!pend)return;const before=JSON.stringify(G);if(!Engine.apply(G,{t:'place',x:pend.x,y:pend.y,r:pend.r}))return;
  undo=before;opts=Engine.spots(G);pick=null;saved={...(goal||cam)};
  const z=Math.min(2.2,W*.56/100,H*.62/100);if(opts.length&&cam.s<z)moveTo({x:pend.x*100+50,y:pend.y*100+50,s:z});paint()}
 function doUndo(){if(!undo)return;const p=pend;G=JSON.parse(undo);undo=null;opts=[];pick=null;moves=Engine.moves(G);pend=p;if(saved)moveTo(saved);paint()}
-function endTurn(){const river=!!G.riv;if(!Engine.apply(G,{t:'folk',...(pick||{seg:null})}))return;if(saved)moveTo(saved);
- const now=performance.now()+(calm?0:350),msgs=[];
+function endTurn(){if(!myTurn()||G.phase!='folk')return;const river=!!G.riv,who=G.cur;if(!Engine.apply(G,{t:'folk',...(pick||{seg:null})}))return;if(saved)moveTo(saved);
+ announce(river);if(MP)sendMove(who);beginTurn();if(G.phase=='over')setTimeout(results,900)}
+function announce(river){const now=performance.now()+(calm?0:350),msgs=[];
  for(const e of G.events){if(e.k=='skip'){msgs.push('A tile fitted nowhere and was set aside');continue}
   if(e.pts)e.at.forEach(([x,y],i)=>{if(!i)floats.push({x:x*100+50,y:y*100+50,n:e.pts,t0:now})});if(G.phase!='over')msgs.push(e.win.map(i=>G.players[i].name).join(' & ')+' +'+e.pts+' for '+(e.k=='orchard'?'an ':'a ')+NAME[e.k])}
  if(river&&!G.riv&&G.phase!='over')msgs.push('The river is complete. Now build out in any direction');
- if(msgs.length&&G.phase!='over')toast(msgs.join(' · '));
- beginTurn();if(G.phase=='over')setTimeout(results,900)}
+ if(msgs.length&&G.phase!='over')toast(msgs.join(' · '));dirty()}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3600)}
-function paint(){
- const P=G.players[G.cur],over=G.phase=='over';
- $('#title').textContent=over?'Final board':P.name+'’s turn';
- $('#scores').innerHTML=G.players.map((p,i)=>`<div class="chip ${i==G.cur&&!over?'cur':''}" style="--c:${p.col}"><span>${esc(p.name)}</span><b>${p.score}</b><small title="Folk left">♟${p.folk}${p.elder?' ▲':''}</small></div>`).join('');
+function paint(){if(!G)return;
+ const P=G.players[G.cur],ended=!!MP&&MP.meta.status!='active'&&G.phase!='over',over=G.phase=='over'||ended,mine=myTurn();$('#more').hidden=!MP;
+ $('#title').textContent=ended?'Game over':over?'Final board':MP&&mine?'Your turn':P.name+'’s turn';
+ $('#scores').innerHTML=G.players.map((p,i)=>`<div class="chip ${i==G.cur&&!over?'cur':''}" style="--c:${p.col}"><span>${MP&&i==MP.meta.mySeat?'You':esc(p.name)}</span><b>${p.score}</b><small title="Folk left">♟${p.folk}${p.elder?' ▲':''}</small></div>`).join('');
  const c=$('#tile').getContext('2d'),id=G.draw||G.tiles[G.tiles.length-1].id,r=G.draw?(pend?pend.r:face):G.tiles[G.tiles.length-1].r;c.drawImage(tileImg(id,r),0,0,276,276);
- $('#left').textContent=over?'All placed':G.deck.length+' left';
+ $('#left').textContent=over&&!ended?'All placed':G.deck.length+' left';
  let m='',b='';
- if(over){m='The land is settled.';b='<button data-b="res" class="gold">Results</button><button data-b="menu">Menu</button>'}
+ if(ended){m=MP.meta.result+(MP.meta.winner?'. '+MP.meta.winner+' wins.':'.');b='<button data-b="menu" class="gold">My games</button>'}
+ else if(over){m='The land is settled.';b='<button data-b="res" class="gold">Results</button><button data-b="menu">'+(MP?'My games':'Menu')+'</button>'}
+ else if(!mine){m=N.pending&&MP&&N.pending.id==MP.id?'Sending your move…':'Waiting for '+P.name+' to place this tile. You can leave, and the game will be here when you get back.';b='<button data-b="menu" class="gold">My games</button>'}
  else if(G.phase=='tile'){m=pend?(TILES[G.draw].v?(G.draw=='lake'?'The river reaches its lake.':'Carry the river on.')+' Rotate if you like, then place it.':'Rotate if you like, then place it.'):'Tap a glowing space for this tile.';
   b=`<button data-b="rot">⟳ Rotate</button><button data-b="place" class="gold" ${pend?'':'disabled'}>Place tile</button>`}
  else{const o=pick&&pick.seg!=null&&opts.find(o=>o.seg==pick.seg),h=Engine.recall(G);
@@ -472,16 +497,16 @@ function paint(){
  $('#msg').textContent=m;$('#btns').innerHTML=b;dirty()}
 function worth(c){if(c.k=='meadow')return'stays until the end, 3 points per finished town it touches.';
  const v=Engine.value(G,Engine.comps(G),c),d=Engine.done(c);if(c.inn&&!d)return`${c.tiles.size} tile${c.tiles.size>1?'s':''} with a tavern. 2 each if you finish it, 0 if you don’t.`;return d?`finished, scores ${v} now.`:c.k=='shrine'||c.k=='orchard'?`${v} of 9 tiles so far.`:`${c.tiles.size} tile${c.tiles.size>1?'s':''} so far, still open.`}
-$('#btns').onclick=e=>{const b=e.target.closest('[data-b]');if(b)({rot:spin,place:doPlace,undo:doUndo,recall:()=>{pick=pick&&pick.recall?null:{recall:true};paint()},end:endTurn,res:results,menu:showMenu})[b.dataset.b]()};
+$('#btns').onclick=e=>{const b=e.target.closest('[data-b]');if(b)({rot:spin,place:doPlace,undo:doUndo,recall:()=>{pick=pick&&pick.recall?null:{recall:true};paint()},end:endTurn,res:results,menu:back})[b.dataset.b]()};
 
 /* sheets */
 let lastFocus;
 function sheet(h){lastFocus=document.activeElement;$('#box').innerHTML=h;$('#sheet').hidden=false;$('#box').scrollTop=0;const b=$('#box button');if(b)b.focus({preventScroll:true})}
 function shut(){$('#sheet').hidden=true;if(lastFocus)lastFocus.focus({preventScroll:true})}
-$('#sheet').onclick=e=>{const b=e.target.closest('[data-s]');if(e.target.id=='sheet')shut();else if(b){shut();if(b.dataset.s=='menu')showMenu();if(b.dataset.s=='again')launch(G.players.map(p=>p.name),G.opts);if(b.dataset.s=='new')begin()}};
+$('#sheet').onclick=e=>{const b=e.target.closest('[data-s]');if(e.target.id=='sheet')shut();else if(b){shut();if(b.dataset.s=='menu')back();if(b.dataset.s=='again')launch(G.players.map(p=>p.name),G.opts);if(b.dataset.s=='new')begin()}};
 addEventListener('keydown',e=>{if(e.key=='Escape')shut()});
-function results(){const R=[...G.players].sort((a,b)=>b.score-a.score),top=R.filter(p=>p.score==R[0].score);
- sheet(`<h2>${top.length>1?top.map(p=>esc(p.name)).join(' & ')+' tie!':esc(R[0].name)+' wins!'}</h2><table><tr><th>Player<th>Road<th>Town<th>Shrine<th>Mead.<th>Total</tr>${R.map(p=>`<tr><td><i style="background:${p.col}"></i>${esc(p.name)}<td>${p.by.road}<td>${p.by.town}<td>${p.by.shrine}<td>${p.by.meadow}<td><b>${p.score}</b></tr>`).join('')}</table><button class="gold wide" data-s="again">Play again</button><button class="wide" data-s="x">Look at the board</button><button class="wide" data-s="menu">Menu</button>`)}
+function results(){if(!G)return;const R=[...G.players].sort((a,b)=>b.score-a.score),top=R.filter(p=>p.score==R[0].score);
+ sheet(`<h2>${top.length>1?top.map(p=>esc(p.name)).join(' & ')+' tie!':esc(R[0].name)+' wins!'}</h2><table><tr><th>Player<th>Road<th>Town<th>Shrine<th>Mead.<th>Total</tr>${R.map(p=>`<tr><td><i style="background:${p.col}"></i>${esc(p.name)}<td>${p.by.road}<td>${p.by.town}<td>${p.by.shrine}<td>${p.by.meadow}<td><b>${p.score}</b></tr>`).join('')}</table>${MP?'<button class="gold wide" data-s="menu">My games</button>':'<button class="gold wide" data-s="again">Play again</button>'}<button class="wide" data-s="x">Look at the board</button>${MP?'':'<button class="wide" data-s="menu">Menu</button>'}`)}
 function rules(){const ex=(id,h,t)=>`<div class="ex"><canvas width="198" height="198" data-t="${id}"></canvas><div><b>${h}</b><br>${t}</div></div>`;
  sheet(`<h2>How to play</h2><p>Lay tiles to build one shared land, and post your ${FOLK} folk on it to score. Most points when the tiles run out wins.</p>
  <h3>Your turn</h3><p><b>1. Draw and place.</b> You get one random tile from the face-down pile, with no choosing. Tap a glowing space, tap again to rotate. Every touching side must match. A tile that fits nowhere leaves the game and you draw another.</p><p><b>2. Post one of your folk</b> on that tile, if you like. You can’t join a road, town or meadow that already has someone on it, but separate ones can later be linked up.</p><p><b>3. Score.</b> Anything finished scores and its folk come home, ready for your next turn. If several players share it, whoever has the most folk there scores. Ties all score in full.</p>
@@ -491,7 +516,7 @@ function rules(){const ex=(id,h,t)=>`<div class="ex"><canvas width="198" height=
  <h3>Your Elder</h3><p>Each player has one Elder (▲), separate from their folk, for shrines and orchards. On a later turn, instead of posting anyone, you can recall your Elder and score what the spot is worth right then.</p>
  <h3>End of the game</h3><p>Unfinished roads and towns score 1 point per tile, plus 1 per banner. Unfinished roads with a tavern score nothing. Unfinished shrines and orchards score 1 for themselves and 1 per tile around them. Then meadows score.</p><button class="gold wide" data-s="x">Got it</button>`);
  $('#box').querySelectorAll('canvas').forEach(c=>c.getContext('2d').drawImage(tileImg(c.dataset.t,0),0,0,198,198))}
-$('#grules').onclick=$('#mrules').onclick=rules;$('#back').onclick=showMenu;
+$('#grules').onclick=$('#mrules').onclick=rules;$('#back').onclick=()=>back();
 
 /* menu */
 const cfg=Object.assign({n:2,meadow:1,elder:1,inns:1,river:1,names:[]},LS.get('rr_setup')||{});if(cfg.river!==0)cfg.river=1;
@@ -517,9 +542,145 @@ function whoStarts(){sheet('<div style="text-align:center"><p class="mut">Who go
  const P=G.players,end=G.cur;let left=calm?0:P.length*3,wait=70;
  const show=()=>{const c=$('#wc');if(!c)return;const p=P[(end-left%P.length+P.length)%P.length],x=c.getContext('2d');x.clearRect(0,0,216,264);folk(x,108,142,208,p.col,'town');
   $('#wn').textContent=left?p.name:p.name+' goes first';if(left){left--;setTimeout(show,wait*=1.13)}};show()}
-function openGame(){manual=false;goal=null;saved=null;floats=[];face=0;$('#menu').hidden=true;$('#game').hidden=false;resize();cam={x:50,y:100,s:1};beginTurn()}
-function showMenu(){if(undo){G=JSON.parse(undo);undo=null}if(G)save();G=null;$('#game').hidden=true;$('#menu').hidden=false;menuUI()}
+function openGame(){manual=false;goal=null;saved=null;floats=[];face=0;enter('game');resize();cam={x:50,y:100,s:1};beginTurn()}
 document.addEventListener('click',e=>{if(!e.target.closest('.thm'))return;const t=isDark()?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('gm_theme',t)}catch(e){}});
-new MutationObserver(()=>{if(G)paint();else heroArt()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-menuUI();
+new MutationObserver(()=>{if(G)paint();else if(view!='hub')heroArt()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+/* =====================================================================
+   5. MULTIPLAYER.  Turn-based games on the same server, accounts and
+   friends list as Gem Merchants. The server keeps the state; each player
+   sends the whole state once, when they end their turn.
+   ===================================================================== */
+const SRV=/^https?:$/.test(location.protocol)&&/(\.ts\.net|^localhost|^127\.0\.0\.1)$/.test(location.hostname)?location.origin:'https://debian.tail559a1e.ts.net';
+const N={token:'',user:null,friends:[],games:[],loaded:false,tab:'games',offline:false,es:null,pending:LS.get('rr_pending'),flushing:false,auth:'login',invite:false,turns:null,pick:{}};
+{const a=LS.get('gm_auth');if(a&&a.token&&a.base===SRV){N.token=a.token;N.user=a.user}} // one sign-in covers both games
+const saveAuth=()=>{if(N.token)LS.set('gm_auth',{base:SRV,token:N.token,user:N.user});else try{localStorage.removeItem('gm_auth')}catch(e){}};
+const savePending=()=>{if(N.pending)LS.set('rr_pending',N.pending);else try{localStorage.removeItem('rr_pending')}catch(e){}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function api(method,path,body){let r;
+ try{r=await fetch(SRV+path,{method,headers:{'Content-Type':'application/json',...(N.token?{Authorization:'Bearer '+N.token}:{})},body:body?JSON.stringify(body):undefined})}
+ catch(e){N.offline=true;throw Object.assign(new Error('Can’t reach the server'),{status:0})}
+ N.offline=false;let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok){if(r.status==401&&N.token&&path!='/api/password')signedOut();throw Object.assign(new Error(j.error||'Error '+r.status),{status:r.status})}
+ return j}
+
+/* ---- screens: home > local or hub > game ---- */
+let view='home';
+function show(v){view=v;$('#toast').classList.remove('on');$('#menu').hidden=v!='home'&&v!='local';$('#home').hidden=v!='home';$('#local').hidden=v!='local';$('#mback').hidden=v!='local';$('#hub').hidden=v!='hub';$('#game').hidden=v!='game';if(v=='home'||v=='local')$('#menu').scrollTop=0}
+function enter(v){if(view==v)return;show(v);try{history.pushState({rr:1},'')}catch(e){}}
+function back(){let s=null;try{s=history.state}catch(e){}if(s&&s.rr)history.back();else goUp()}
+function goUp(){
+ if(view=='game'){const mp=!!MP;if(!mp){if(undo)G=JSON.parse(undo);if(G)save()}undo=null;G=null;MP=null;show(mp?'hub':'local');if(mp){renderHub();refresh()}else menuUI()}
+ else if(view!='home'){show('home');homeUI()}}
+addEventListener('popstate',()=>{if(!$('#sheet').hidden){shut();try{history.pushState({rr:1},'')}catch(e){}return}goUp()});
+try{history.replaceState({rr:0},'')}catch(e){}
+const waiting=()=>N.games.filter(g=>g.status=='active'&&g.curSeat==g.mySeat).length;
+function homeUI(){const n=N.token?waiting():0,s=loadSave();
+ $('#hl small').textContent=s&&s.phase!='over'?'Game in progress: '+s.players.map(p=>p.name).join(', '):'2–5 players sharing this device';
+ $('#hm small').textContent=N.token?'Signed in as '+N.user.username+(n?' · your turn in '+n+(n>1?' games':' game'):''):'Play friends online, each in your own time';
+ const b=$('#hb');b.hidden=!n;b.textContent=n;document.title=(n?'('+n+') ':'')+'River & Rampart'}
+$('#hl').onclick=()=>{enter('local');menuUI()};$('#hm').onclick=()=>{enter('hub');renderHub();if(N.token)refresh()};$('#hr').onclick=rules;$('#mback').onclick=back;
+
+/* ---- accounts ---- */
+function signedOut(){closeEvents();Object.assign(N,{token:'',user:null,games:[],friends:[],loaded:false,turns:null});saveAuth();if(MP){G=null;MP=null;undo=null;show('hub')}if(view=='hub')renderHub();homeUI()}
+function authHtml(){const reg=N.auth=='reg';return`<form class="panel" id="af"><h2>${reg?'Create account':'Sign in'}</h2><p class="mut">Same account and friends as Gem Merchants. Games wait for you, so nobody has to be online at the same time.</p>
+ <label class="lab" for="au">Username</label><input type="text" id="au" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="18">
+ <label class="lab" for="ap">Password</label><input type="password" id="ap" autocomplete="${reg?'new-password':'current-password'}"${reg?' placeholder="At least 6 characters"':''}>
+ ${reg&&N.invite?'<label class="lab" for="ai">Invite code</label><input type="text" id="ai" autocapitalize="none" autocorrect="off" spellcheck="false">':''}
+ <div class="err" id="ae" role="alert"></div><button class="gold wide" id="ab">${reg?'Create account':'Sign in'}</button><button type="button" class="wide" data-m="${reg?'login':'reg'}">${reg?'I already have an account':'New here? Create an account'}</button></form>`}
+async function doAuth(){const u=$('#au').value.trim(),p=$('#ap').value,reg=N.auth=='reg',e=$('#ae');if(!u||!p){e.textContent='Enter a username and password';return}
+ $('#ab').disabled=true;e.textContent='';
+ try{const j=await api('POST',reg?'/api/register':'/api/login',{username:u,password:p,...(reg?{invite:($('#ai')||{}).value||''}:{})});N.token=j.token;N.user=j.user;saveAuth();N.loaded=false;N.turns=null;connect();renderHub();refresh();flush()}
+ catch(x){if($('#ae')){$('#ae').textContent=x.message;$('#ab').disabled=false}}}
+
+/* ---- games and friends ---- */
+async function refreshGames(){if(!N.token)return;
+ try{const j=await api('GET','/api/games?app=river'),was=N.turns;N.games=j.games.filter(g=>g.type=='river');N.loaded=true;
+  N.turns=new Set(N.games.filter(g=>g.status=='active'&&g.curSeat==g.mySeat).map(g=>g.id));
+  if(was)for(const g of N.games)if(N.turns.has(g.id)&&!was.has(g.id)&&!(MP&&MP.id==g.id)){const o=others(g);toast('Your turn against '+o);
+   try{if(document.hidden&&window.Notification&&Notification.permission=='granted')new Notification('Your turn in River & Rampart',{body:'Against '+o})}catch(e){}}
+ }catch(e){}homeUI();if(view=='hub')paintHub()}
+async function refreshFriends(){if(!N.token)return;try{const j=await api('GET','/api/me');N.user=j.user;N.friends=j.friends}catch(e){}if(view=='hub')paintHub()}
+const refresh=()=>Promise.all([refreshFriends(),refreshGames()]);
+const others=g=>g.players.filter(p=>p.id!=N.user.id).map(p=>p.name).join(', ');
+function closeEvents(){if(N.es){N.es.close();N.es=null}}
+function connect(){closeEvents();if(!N.token||!window.EventSource)return;
+ try{N.es=new EventSource(SRV+'/api/events?token='+encodeURIComponent(N.token));N.es.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
+  if(m.t=='game'){refreshGames();if(MP&&MP.id==m.id&&m.version!=MP.meta.version)reload()}else if(m.t=='friends')refreshFriends();else if(m.t=='hello'){refresh();if(MP)reload();flush()}}}catch(e){}}
+setInterval(()=>{if(N.token&&!document.hidden){refreshGames();if(MP)reload()}},45000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&N.token){refresh();if(MP)reload();flush()}});
+
+const ago=t=>{const d=(Date.now()-t)/1000;return d<60?'now':d<3600?(d/60|0)+'m':d<86400?(d/3600|0)+'h':(d/86400|0)+'d'};
+let icon;const tileIcon=()=>icon||(icon=tileImg('rBendTown',1).toDataURL());
+function renderHub(){$('#hub').innerHTML=`<div id="htop" class="wood"><button data-m="back">← Menu</button><b>Multiplayer</b>${N.token?'<button data-m="acct">Account</button>':''}<button class="rd thm" aria-label="Switch light or dark mode"></button></div>${N.token?'<div id="tabs" class="wood"><button data-tab="games"></button><button data-tab="friends"></button></div>':''}<div class="wrap" id="hb2"></div>`;
+ if(N.token)paintHub();else{$('#hb2').innerHTML=authHtml();$('#af').onsubmit=e=>{e.preventDefault();doAuth()};
+  if(!N.pinged){N.pinged=1;api('GET','/api/ping').then(j=>{N.invite=j.inviteRequired;if(N.auth=='reg'&&view=='hub'&&!N.token&&!$('#au').value)renderHub()}).catch(()=>{N.pinged=0;const e=$('#ae');if(e)e.textContent='Can’t reach the server right now.'})}}}
+function gameRow(g){const mine=g.status=='active'&&g.curSeat==g.mySeat;let st;
+ if(g.status=='active')st=mine?'<em>Your turn</em>':'Waiting for '+esc(g.players[g.curSeat].name);
+ else{const w=(g.winner||'').split(' & ').some(x=>x.toLowerCase()==N.user.username.toLowerCase());st=w?'You won':g.winner?esc(g.winner)+' won':'Finished';if(g.result&&g.result!='completed')st+=' · '+esc(g.result)}
+ return`<div class="row ${mine?'mine':''}"><button class="open" data-m="open" data-id="${esc(g.id)}"><img src="${tileIcon()}" alt=""><span><b>${esc(others(g))}</b>${st}${g.msg&&g.status=='active'?'<small>'+esc(g.msg)+'</small>':''}</span><i>${ago(g.updated)}</i></button><button class="rd" data-m="rm" data-id="${esc(g.id)}" aria-label="${g.status=='active'?'Resign':'Remove'}">✕</button></div>`}
+function gamesHtml(){let h='<button class="gold wide" data-m="new">New game</button>';if(!N.loaded)return h+'<p class="note">'+(N.offline?'':'Loading…')+'</p>';
+ if(!N.games.length)return h+'<p class="note">No games yet. Add a friend in the Friends tab, then start one. Each of you takes a turn whenever you like.</p>';
+ const by=[...N.games].sort((a,b)=>b.updated-a.updated),part=(t,f)=>{const l=by.filter(f);return l.length?`<h3>${t}</h3>`+l.map(gameRow).join(''):''};
+ return h+part('Your turn',g=>g.status=='active'&&g.curSeat==g.mySeat)+part('Waiting for others',g=>g.status=='active'&&g.curSeat!=g.mySeat)+part('Finished',g=>g.status!='active')}
+function friendsHtml(){const f=r=>N.friends.filter(x=>x.rel==r),row=(x,b)=>`<div class="row fr"><b>${esc(x.username)}</b>${b}</div>`,bt=(m,x,t,c='')=>`<button class="${c}" data-m="${m}" data-id="${+x.id}">${t}</button>`;
+ let h='<form id="ff"><input type="text" id="fn" aria-label="Friend’s username" placeholder="Friend’s username" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="18"><button class="gold">Add</button></form><div class="err" id="fe" role="alert"></div>';
+ if(f('incoming').length)h+='<h3>Requests</h3>'+f('incoming').map(x=>row(x,bt('yes',x,'Accept','gold')+bt('no',x,'Decline'))).join('');
+ h+='<h3>Friends</h3>'+(f('friend').map(x=>row(x,bt('new',x,'Play','gold')+bt('unf',x,'Remove'))).join('')||'<p class="note">No friends yet. They need an account on this server, and their Gem Merchants one works.</p>');
+ if(f('outgoing').length)h+='<h3>Sent</h3>'+f('outgoing').map(x=>row(x,bt('unf2',x,'Cancel'))).join('');return h}
+function paintHub(){if(!N.token||!$('#tabs'))return;const n=waiting(),q=N.friends.filter(f=>f.rel=='incoming').length;
+ $('#tabs').querySelectorAll('button').forEach(b=>{const g=b.dataset.tab=='games',c=g?n:q;b.innerHTML=(g?'Games':'Friends')+(c?`<i>${c}</i>`:'');b.classList.toggle('sel',b.dataset.tab==N.tab)});
+ const old=$('#fn'),keep=old&&[old.value,document.activeElement==old];
+ $('#hb2').innerHTML=(N.offline?'<p class="note bad">Can’t reach the server. Retrying…</p>':'')+(N.tab=='games'?gamesHtml():friendsHtml());
+ const f=$('#fn');if(f){if(keep){f.value=keep[0];if(keep[1])f.focus()}$('#ff').onsubmit=async e=>{e.preventDefault();const v=f.value.trim();if(!v)return;try{const j=await api('POST','/api/friends/request',{username:v});N.friends=j.friends;f.value='';paintHub();toast('Request sent to '+v)}catch(x){if($('#fe'))$('#fe').textContent=x.message}}}}
+
+/* ---- starting a game ---- */
+function newSheet(id){const fr=N.friends.filter(f=>f.rel=='friend');if(id!==undefined)N.pick=id?{[id]:1}:{};
+ if(!fr.length)return sheet('<h2>New game</h2><p>You need a friend to play with first.</p><button class="gold wide" data-m="tofr">Go to friends</button>');
+ const n=fr.filter(f=>N.pick[f.id]).length,top=$('#sheet').hidden?0:$('#box').scrollTop;
+ sheet(`<h2>New game</h2><p class="mut">Pick 1 to 4 friends. Who goes first is random.</p><div class="picks">${fr.map(f=>`<button data-m="pk" data-id="${+f.id}" class="${N.pick[f.id]?'on':''}" aria-pressed="${!!N.pick[f.id]}">${esc(f.username)}${N.pick[f.id]?' ✓':''}</button>`).join('')}</div>
+ ${[['river','River'],['elder','Elders and orchards'],['inns','Taverns'],['meadow','Meadow scoring']].map(([k,t])=>`<div class="opt"><span>${t}</span><button data-m="op" data-k="${k}" class="${cfg[k]?'on':''}" aria-pressed="${!!cfg[k]}">${cfg[k]?'On':'Off'}</button></div>`).join('')}
+ <div class="err" id="ne" role="alert"></div><button class="gold wide" data-m="go" ${n?'':'disabled'}>${n?'Start with '+n+' friend'+(n>1?'s':''):'Pick a friend'}</button>`);$('#box').scrollTop=top}
+/* the server checks P (player names by seat), so it travels alongside the engine's own state */
+const pack=S=>({...S,P:S.players.map(p=>({n:p.name}))}),unpack=s=>{const S=JSON.parse(JSON.stringify(s));delete S.P;return S};
+async function startGame(b){b.disabled=true;const fr=N.friends.filter(f=>f.rel=='friend'&&N.pick[f.id]),seats=Engine.shuffle([{id:N.user.id,username:N.user.username},...fr]);
+ const S=Engine.create(seats.map(p=>p.username),COLS,{river:cfg.river,elder:cfg.elder,inns:cfg.inns,meadow:cfg.meadow});
+ try{const j=await api('POST','/api/games',{type:'river',seats:seats.map(p=>p.id),state:pack(S),msg:'Game started'});shut();refreshGames();openOnline(j.game.id)}catch(e){const x=$('#ne');if(x)x.textContent=e.message;b.disabled=false}}
+
+/* ---- playing ---- */
+async function openOnline(id){let j;try{j=await api('GET','/api/games/'+id)}catch(e){return toast(e.message)}
+ if(view!='hub')return;const p=N.pending&&N.pending.id==id;
+ MP={id,meta:j.game};G=unpack(p?N.pending.body.state:j.state);openGame();
+ if(G.phase=='over')results();else if(G.turn==1)toast(G.players[G.cur].name+(myTurn()?' (you)':'')+' goes first');else if(j.game.status=='active'&&G.events.length)announce(false)}
+async function reload(){const m=MP;if(!m||(N.pending&&N.pending.id==m.id))return;let j;
+ try{j=await api('GET','/api/games/'+m.id)}catch(e){if(e.status==404&&MP==m){toast('This game was removed');back()}return}
+ if(MP!=m||j.game.version==m.meta.version||(N.pending&&N.pending.id==m.id))return;
+ const river=!!(G&&G.riv);m.meta=j.game;G=unpack(j.state);undo=null;announce(river);beginTurn();
+ if(G.phase=='over')setTimeout(results,900);else if(j.game.status!='active')toast(j.game.result)}
+function sendMove(who){const e=G.events.filter(e=>e.pts),mine=e.filter(x=>x.win.includes(who)).reduce((a,x)=>a+x.pts,0),over=G.phase=='over',best=Math.max(...G.players.map(p=>p.score));
+ N.pending={id:MP.id,body:{version:MP.meta.version,state:pack(G),cur:G.cur,over,winner:over?G.players.filter(p=>p.score==best).map(p=>p.name).join(' & '):'',msg:over?'Game over':G.players[who].name+' placed a tile'+(mine?', +'+mine:'')}};
+ savePending();flush()}
+async function flush(){if(!N.pending||N.flushing||!N.token)return;N.flushing=true;let wait=1500;
+ while(N.pending&&N.token){const p=N.pending;
+  try{const j=await api('POST','/api/games/'+p.id+'/move',p.body);N.pending=null;savePending();if(MP&&MP.id==p.id){MP.meta=j.game;paint()}refreshGames()}
+  catch(e){if([400,403,404,409,413].includes(e.status)){N.pending=null;savePending();toast(e.message);if(MP&&MP.id==p.id){MP.meta.version=-1;reload()}refreshGames();break}
+   if(e.status==401)break;toast('Can’t reach the server. Your move is saved and will keep trying.');await sleep(wait);wait=Math.min(wait*1.6,15000)}}
+ N.flushing=false}
+const myTurn=()=>!MP||(MP.meta.status=='active'&&G.phase!='over'&&G.cur==MP.meta.mySeat&&!(N.pending&&N.pending.id==MP.id));
+$('#more').onclick=()=>{if(!MP)return;const a=MP.meta.status=='active';sheet(`<h2>Game options</h2><p>${G.players.map(p=>esc(p.name)).join(', ')}</p><button class="wide" data-m="ref">Refresh</button><button class="wide" data-m="${a?'rs':'rm'}" data-id="${esc(MP.id)}">${a?'Resign game':'Remove from my list'}</button><button class="gold wide" data-s="x">Keep playing</button>`.replace('Keep playing',a?'Keep playing':'Close'))};
+const askEnd=(id,m,t)=>sheet(`<h2>${t}</h2><p>${m=='rs2'||m=='rm2a'?'The game ends for everyone.':'It disappears from your list only.'}</p><button class="wide" data-m="${m}" data-id="${esc(id)}">${m=='rm2'?'Remove':'Resign'}</button><button class="gold wide" data-s="x">Cancel</button>`);
+const fr=async(p,b,t)=>{try{const j=await api('POST','/api/friends/'+p,b);N.friends=j.friends;paintHub();if(t)toast(t)}catch(e){toast(e.message)}};
+const ACT={back,reg(){N.auth='reg';renderHub()},login(){N.auth='login';renderHub()},
+ acct(){sheet(`<h2>${esc(N.user.username)}</h2><p class="mut">This account is shared with Gem Merchants. Signing out here signs you out there too on this device.</p>${window.Notification&&Notification.permission=='default'?'<button class="wide" data-m="nt">Alert me when it’s my turn</button>':''}<button class="wide" data-m="out">Sign out</button><button class="gold wide" data-s="x">Close</button>`)},
+ nt(){Notification.requestPermission().then(p=>{shut();toast(p=='granted'?'Alerts are on while this page is open':'Alerts are off')})},
+ async out(){shut();try{await api('POST','/api/logout')}catch(e){}signedOut()},
+ new(id){newSheet(+id||0)},pk(id){if(N.pick[id])delete N.pick[id];else if(Object.keys(N.pick).length<4)N.pick[id]=1;else return toast('4 friends at most');newSheet()},
+ op(id,b){const k=b.dataset.k;cfg[k]=cfg[k]?0:1;LS.set('rr_setup',cfg);newSheet()},go(id,b){startGame(b)},tofr(){shut();N.tab='friends';paintHub()},
+ open(id){openOnline(id)},ref(){shut();reload();refreshGames()},rs(id){askEnd(id,'rs2','Resign this game?')},
+ rm(id){const g=N.games.find(g=>g.id==id),a=g&&g.status=='active';askEnd(id,a?'rm2a':'rm2',a?'Resign and remove this game?':'Remove this game?')},
+ async rs2(id){shut();try{const j=await api('POST','/api/games/'+id+'/resign');if(MP&&MP.id==id){MP.meta=j.game;if(undo){G=JSON.parse(undo);undo=null}beginTurn()}refreshGames()}catch(e){toast(e.message)}},
+ async rm2(id){shut();try{await api('POST','/api/games/'+id+'/remove');if(N.pending&&N.pending.id==id){N.pending=null;savePending()}if(MP&&MP.id==id)back();refreshGames()}catch(e){toast(e.message)}},rm2a(id){ACT.rm2(id)},
+ yes(id){fr('respond',{id:+id,accept:true},'Friend added')},no(id){fr('respond',{id:+id,accept:false})},unf2(id){fr('remove',{id:+id})},
+ unf(id){const f=N.friends.find(f=>f.id==id);sheet(`<h2>Remove ${esc(f?f.username:'friend')}?</h2><p>They’re removed from your Gem Merchants friends too.</p><button class="wide" data-m="unf3" data-id="${+id}">Remove</button><button class="gold wide" data-s="x">Cancel</button>`)},unf3(id){shut();fr('remove',{id:+id})}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){N.tab=t.dataset.tab;return paintHub()}const b=e.target.closest('[data-m]');if(b&&!b.disabled&&ACT[b.dataset.m])ACT[b.dataset.m](b.dataset.id,b)});
+menuUI();show('home');homeUI();if(N.token){connect();refresh();flush()}
 </script></body></html>
